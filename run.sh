@@ -21,6 +21,11 @@ if [ "$1" = "setup" ]; then
   read -p "ADZUNA_APP_ID (from developer.adzuna.com): " adzuna_id
   read -p "ADZUNA_APP_KEY: " adzuna_key
 
+  # Drop existing copies of these keys so re-running setup doesn't duplicate them
+  tmp_env="$(mktemp)"
+  grep -vE '^(ANTHROPIC_API_KEY|ADZUNA_APP_ID|ADZUNA_APP_KEY)=' .env > "$tmp_env" || true
+  mv "$tmp_env" .env
+
   echo "ANTHROPIC_API_KEY=$api_key"  >> .env
   echo "ADZUNA_APP_ID=$adzuna_id"    >> .env
   echo "ADZUNA_APP_KEY=$adzuna_key"  >> .env
